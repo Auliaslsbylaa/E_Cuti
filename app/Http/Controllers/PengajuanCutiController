@@ -1,0 +1,22 @@
+// app/Http/Controllers/PengajuanCutiController.php
+<?php
+
+use App\Models\PengajuanCuti; // Pastikan Model Anda bernama ini
+use Illuminate\Http\Request;
+
+class PengajuanCutiController extends Controller
+{
+    // ... method lain ...
+
+    public function destroy($id)
+    {
+        // 1. Cari data berdasarkan ID
+        $pengajuanCuti = PengajuanCuti::findOrFail($id);
+        
+        // 2. Lakukan penghapusan
+        $pengajuanCuti->delete(); 
+
+        // 3. Redirect kembali ke halaman daftar
+        return redirect()->back()->with('success', 'Pengajuan cuti berhasil dihapus.');
+    }
+}
