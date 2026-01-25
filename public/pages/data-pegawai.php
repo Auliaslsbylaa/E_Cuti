@@ -271,6 +271,12 @@ if ($result) {
             <span class="nav-link-text ms-1">Riwayat Cuti</span>
           </a>
         </li>
+            <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/arsip-cuti.php">
+            <i class="material-symbols-rounded opacity-5">folder_open</i>
+            <span class="nav-link-text ms-1">Arsip Cuti</span>
+          </a>
+        </li>
         <li class="nav-item">
           <a class="nav-link text-dark" href="sisa-cuti.php">
             <i class="material-symbols-rounded opacity-5">pending_actions</i>
@@ -278,7 +284,7 @@ if ($result) {
           </a>
         </li>
          <li class="nav-item">
-          <a class="nav-link active bg-gradient-kpu text-white" href="data-pegawai.php">
+          <a class="nav-link active bg-gradient-kpu text-white"href="data-pegawai.php">
             <i class="material-symbols-rounded opacity-5">groups</i>
             <span class="nav-link-text ms-1">Data Pegawai</span>
           </a>
@@ -481,7 +487,7 @@ if ($result) {
     <option value="Bagian Umum">Bagian Umum dan Logistik</option>
     <option value="Bagian Teknis">Bagian Keuangan</option>
     <option value="Bagian Teknis">Bagian Teknis Penyelenggaraan Pemilu</option>
-    <option value="Bagian Teknis">Bagian HUkum</option>
+    <option value="Bagian Teknis">Bagian Hukum</option>
     
     <?php foreach ($list_unit_kerja as $unit): ?>
         <option value="<?= htmlspecialchars($unit); ?>"><?= htmlspecialchars($unit); ?></option>

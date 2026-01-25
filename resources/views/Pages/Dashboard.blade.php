@@ -183,7 +183,7 @@ function time_elapsed_string($datetime, $full = false) {
     <div class="collapse navbar-collapse  w-auto " id="sidenav-collapse-main">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="bg-gradient-kpu shadow-dark- text-white" href="../pages/dashboard.php">
+          <a class="nav-link active bg-gradient-kpu text-white" href="../pages/dashboard.php">
             <i class="material-symbols-rounded opacity-5">dashboard</i>
             <span class="nav-link-text ms-1">Dashboard</span>
           </a>
@@ -198,6 +198,12 @@ function time_elapsed_string($datetime, $full = false) {
           <a class="nav-link text-dark" href="../pages/riwayat-cuti.php">
             <i class="material-symbols-rounded opacity-5">list_alt</i>
             <span class="nav-link-text ms-1">Riwayat Cuti</span>
+          </a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/arsip-cuti.php">
+            <i class="material-symbols-rounded opacity-5">folder_open</i>
+            <span class="nav-link-text ms-1">Arsip Cuti</span>
           </a>
         </li>
         <li class="nav-item">
@@ -231,7 +237,7 @@ function time_elapsed_string($datetime, $full = false) {
     </div>
     <div class="sidenav-footer position-absolute w-100 bottom-0 ">
       <div class="mx-3">
-        <a class="btn bg-gradient-kpu w-100" href="javascript:void(0);" type="button">Bantuan</a>
+        <a class="btn bg-gradient-kpu w-100 kpu text-white" href="javascript:void(0);" type="button">Bantuan</a>
       </div>
     </div>
   </aside>

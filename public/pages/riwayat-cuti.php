@@ -406,6 +406,12 @@ $current_file = basename($_SERVER['PHP_SELF']);
                         <span class="nav-link-text ms-1">Riwayat Cuti</span>
                     </a>
                 </li>
+              <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/arsip-cuti.php">
+            <i class="material-symbols-rounded opacity-5">folder_open</i>
+            <span class="nav-link-text ms-1">Arsip Cuti</span>
+          </a>
+        </li>
                 <li class="nav-item">
                     <a class="
                     nav-link text-dark " href="../pages/sisa-cuti.php">
@@ -419,12 +425,27 @@ $current_file = basename($_SERVER['PHP_SELF']);
                         <span class="nav-link-text ms-1">Data Pegawai</span>
                     </a>
                 </li>
-            </ul>
-        </div>
-        <div class="sidenav-footer position-absolute w-100 bottom-0 ">
-            <div class="mx-3">
-                <a class="btn bg-gradient-kpu w-100" href="javascript:void(0);" type="button">Bantuan</a>
-            </div>
+            <li class="nav-item mt-3">
+          <h6 class="ps-4 ms-2 text-uppercase text-xs text-dark font-weight-bolder opacity-5">Akun</h6>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/profile.php">
+            <i class="material-symbols-rounded opacity-5">person</i>
+            <span class="nav-link-text ms-1">Profil</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/sign-in.php">
+            <i class="material-symbols-rounded opacity-5">login</i>
+            <span class="nav-link-text ms-1">Keluar</span>
+          </a>
+        </li>
+        </ul>
+    </div>
+    <div class="sidenav-footer position-absolute w-100 bottom-0 ">
+      <div class="mx-3">
+        <a class="btn bg-gradient-kpu w-100 kpu text-white" href="javascript:void(0);" type="button">Bantuan</a>
+      </div>
         </div>
     </aside>
     <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
@@ -561,44 +582,46 @@ $current_file = basename($_SERVER['PHP_SELF']);
                                                         </a>
                                                         <?php endif; ?>
 
-                                                        <a href="generate-cuti.php?id=<?php echo htmlspecialchars($cuti['id_cuti']); ?>" 
-                                                             class="btn btn-action download" 
-                                                             data-toggle="tooltip" 
-                                                             data-original-title="Download Formulir Cuti"
-                                                             target="_blank">
-                                                             <i class="fas fa-file-download me-1"></i> Formulir
-                                                         </a>
                                                         
                                                          <?php if ($cuti['status'] == 'Menunggu'): ?>
-                                                            <a href="javascript:void(0);" 
-                                                                class="btn btn-action edit btn-edit" 
-                                                                data-bs-toggle="modal" 
-                                                                data-bs-target="#editModal"
-                                                                data-id="<?php echo htmlspecialchars($cuti['id_cuti']); ?>" 
-                                                                data-toggle="tooltip" 
-                                                                data-original-title="Edit Pengajuan">
-                                                                <i class="fas fa-edit me-1"></i> Edit
-                                                             </a>
-                                                            
-                                                             <?php if ($is_operator): ?>
-                                                                 <a href="javascript:void(0);" 
-                                                                    class="btn btn-action process btn-process" 
-                                                                    data-bs-toggle="modal" 
-                                                                    data-bs-target="#processModal"
-                                                                    data-id="<?php echo htmlspecialchars($cuti['id_cuti']); ?>" 
-                                                                    data-toggle="tooltip" 
-                                                                    data-original-title="Keputusan Pejabat">
-                                                                     <i class="fas fa-check me-1"></i> Proses
-                                                                 </a>
-                                                             <?php endif; ?>
-                                                         <?php endif; ?>
-                                                        
-                                                         <button class="btn btn-action delete btn-delete" 
-                                                                 data-id="<?php echo htmlspecialchars($cuti['id_cuti']); ?>" 
-                                                                 title="Hapus Pengajuan">
-                                                                 <i class="fas fa-trash me-1"></i> Hapus
-                                                          </button>
-                                                        
+        <a href="javascript:void(0);" 
+            class="btn btn-action edit btn-edit" 
+            data-bs-toggle="modal" 
+            data-bs-target="#editModal"
+            data-id="<?php echo htmlspecialchars($cuti['id_cuti']); ?>" 
+            data-toggle="tooltip" 
+            data-original-title="Edit Pengajuan">
+            <i class="fas fa-edit me-1"></i> Edit
+        </a>
+    
+        <?php if ($is_operator): ?>
+            <a href="javascript:void(0);" 
+                class="btn btn-action process btn-process" 
+                data-bs-toggle="modal" 
+                data-bs-target="#processModal"
+                data-id="<?php echo htmlspecialchars($cuti['id_cuti']); ?>" 
+                data-toggle="tooltip" 
+                data-original-title="Keputusan Pejabat">
+                <i class="fas fa-check me-1"></i> Proses
+            </a>
+        <?php endif; ?>
+    <?php endif; ?>
+
+    <?php if ($cuti['status'] == 'Disetujui'): ?>
+        <a href="generate-cuti.php?id=<?php echo htmlspecialchars($cuti['id_cuti']); ?>" 
+            class="btn btn-action download" 
+            data-toggle="tooltip" 
+            data-original-title="Download Formulir Cuti"
+            target="_blank">
+            <i class="fas fa-file-download me-1"></i> Formulir
+        </a>
+    <?php endif; ?>
+    
+    <button class="btn btn-action delete btn-delete" 
+            data-id="<?php echo htmlspecialchars($cuti['id_cuti']); ?>" 
+            title="Hapus Pengajuan">
+            <i class="fas fa-trash me-1"></i> Hapus
+    </button>
                                                     </td>
                                                 </tr>
                                             <?php endforeach; ?>
@@ -779,10 +802,6 @@ $current_file = basename($_SERVER['PHP_SELF']);
     <script src="../assets/js/core/bootstrap.min.js"></script>
     <script src="../assets/js/plugins/perfect-scrollbar.min.js"></script>
     <script src="../assets/js/plugins/smooth-scrollbar.min.js"></script>
-    
-    // riwayat-cuti.php (Logika JavaScript BARU)
-
-// riwayat-cuti.php (Logika JavaScript FINAL yang sudah diperbaiki)
 
 <script>
     // =================================================================

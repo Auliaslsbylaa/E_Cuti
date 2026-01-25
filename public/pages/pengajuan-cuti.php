@@ -232,6 +232,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['nip'])) {
             <span class="nav-link-text ms-1">Riwayat Cuti</span>
           </a>
         </li>
+           <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/arsip-cuti.php">
+            <i class="material-symbols-rounded opacity-5">folder_open</i>
+            <span class="nav-link-text ms-1">Arsip Cuti</span>
+          </a>
+        </li>
         <li class="nav-item">
           <a class="nav-link text-dark" href="../pages/sisa-cuti.php">
             <i class="material-symbols-rounded opacity-5">pending_actions</i>
@@ -244,13 +250,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['nip'])) {
              <span class="nav-link-text ms-1">Data Pegawai</span>
            </a>
             </li>
-      </ul>
+    <li class="nav-item mt-3">
+          <h6 class="ps-4 ms-2 text-uppercase text-xs text-dark font-weight-bolder opacity-5">Akun</h6>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/profile.php">
+            <i class="material-symbols-rounded opacity-5">person</i>
+            <span class="nav-link-text ms-1">Profil</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/sign-in.php">
+            <i class="material-symbols-rounded opacity-5">login</i>
+            <span class="nav-link-text ms-1">Keluar</span>
+          </a>
+        </li>
+        </ul>
     </div>
     <div class="sidenav-footer position-absolute w-100 bottom-0 ">
       <div class="mx-3">
-        <a class="btn bg-gradient-kpu w-100" href="javascript:void(0);" type="button">Bantuan</a>
+        <a class="btn bg-gradient-kpu w-100 kpu text-white" href="javascript:void(0);" type="button">Bantuan</a>
       </div>
     </div>
+   
   </aside>
 
   <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">

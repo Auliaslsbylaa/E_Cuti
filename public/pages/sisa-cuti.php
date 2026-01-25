@@ -82,7 +82,6 @@ if (!$db_error) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
   <title>CutiKPU | Rekapitulasi Sisa Cuti</title>
   <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,900" />
   <link id="pagestyle" href="../assets/css/material-dashboard.css?v=3.2.0" rel="stylesheet" />
@@ -91,9 +90,11 @@ if (!$db_error) {
   <style>
     :root{ --kpu-red:#C70000; }
     .bg-gradient-kpu { background: linear-gradient(195deg, var(--kpu-red) 0%, #a80000 100%) !important; }
-    .info-card { border-left: 5px solid var(--kpu-red); border-radius: 12px; }
+    .info-card { border-left: 5px solid var(--kpu-red); border-radius: 12px; transition: 0.3s; }
+    .info-card:hover { transform: translateY(-5px); }
     .text-kpu { color: var(--kpu-red); font-weight: bold; }
     .nav-link.active { background-image: linear-gradient(195deg, var(--kpu-red) 0%, #a80000 100%) !important; }
+    .table-hover tbody tr:hover { background-color: #f8f9fa; }
   </style>
 </head>
 
@@ -138,58 +139,64 @@ if (!$db_error) {
             <span class="nav-link-text ms-1">Data Pegawai</span>
           </a>
         </li>
-      </ul>
+      <li class="nav-item mt-3">
+          <h6 class="ps-4 ms-2 text-uppercase text-xs text-dark font-weight-bolder opacity-5">Akun</h6>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/profile.php">
+            <i class="material-symbols-rounded opacity-5">person</i>
+            <span class="nav-link-text ms-1">Profil</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/sign-in.php">
+            <i class="material-symbols-rounded opacity-5">login</i>
+            <span class="nav-link-text ms-1">Keluar</span>
+          </a>
+        </li>
+        </ul>
     </div>
+    <div class="sidenav-footer position-absolute w-100 bottom-0 ">
+      <div class="mx-3">
+        <a class="btn bg-gradient-kpu w-100 kpu text-white" href="javascript:void(0);" type="button">Bantuan</a>
+      </div>
+        </div>
   </aside>
 
   <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg">
-    <nav class="navbar navbar-main navbar-expand-lg px-0 mx-4 shadow-none border-radius-xl" id="navbarBlur" data-scroll="true">
-      <div class="container-fluid py-1 px-3">
-        <nav aria-label="breadcrumb">
-          <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0">
-            <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="javascript:;">Pages</a></li>
-            <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Sisa Cuti</li>
-          </ol>
-          <h6 class="font-weight-bolder mb-0">Rekapitulasi Sisa Cuti Tahunan</h6>
-        </nav>
-      </div>
-    </nav>
-
     <div class="container-fluid py-4">
+      
       <div class="row mb-4">
-        <div class="col-12">
-          <div class="card info-card shadow-sm border-0">
+        <div class="col-lg-8">
+          <div class="card info-card shadow-sm border-0 h-100">
             <div class="card-body p-4">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div>
-                  <h5 class="font-weight-bolder text-dark mb-1">Ketentuan Cuti Tahunan</h5>
-                  <p class="text-xs text-secondary mb-0">Keputusan Sekjen KPU No. 102 Tahun 2022</p>
+              <h5 class="font-weight-bolder text-dark mb-1">Ketentuan Cuti Tahunan</h5>
+              <p class="text-xs text-secondary mb-3">Keputusan Sekjen KPU No. 102 Tahun 2022</p>
+              <div class="row">
+                <div class="col-md-4 border-end">
+                  <h6 class="text-xs font-weight-bold text-uppercase text-kpu">Hak Dasar</h6>
+                  <p class="text-sm mb-0">12 Hari / Tahun</p>
                 </div>
-                <button class="btn btn-sm bg-gradient-kpu text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInfo">
-                  Detail Aturan
-                </button>
-              </div>
-              <div class="collapse show" id="collapseInfo">
-                <div class="row text-dark">
-                  <div class="col-md-4 border-end">
-                    <h6 class="text-sm font-weight-bold text-kpu">Hak Dasar</h6>
-                    <p class="text-xs mb-1">PNS/CPNS &ge; 1 thn: 12 hari kerja.</p>
-                    <p class="text-xs">Min. pengajuan: 1 hari kerja.</p>
-                  </div>
-                  <div class="col-md-4 border-end">
-                    <h6 class="text-sm font-weight-bold text-kpu">Akumulasi Sisa</h6>
-                    <p class="text-xs mb-1">Sisa T-1: Maks 6 hari bawaan.</p>
-                    <p class="text-xs">Total Hak Maks: 24 hari kerja.</p>
-                  </div>
-                  <div class="col-md-4">
-                    <h6 class="text-sm font-weight-bold text-kpu">Lainnya</h6>
-                    <p class="text-xs mb-1">Daerah Sulit: +12 hari kalender.</p>
-                    <p class="text-xs">Penangguhan dinas: Maks ditunda 1 thn.</p>
-                  </div>
+                <div class="col-md-4 border-end">
+                  <h6 class="text-xs font-weight-bold text-uppercase text-kpu">Max Carry Over</h6>
+                  <p class="text-sm mb-0">6 Hari per Tahun</p>
+                </div>
+                <div class="col-md-4">
+                  <h6 class="text-xs font-weight-bold text-uppercase text-kpu">Max Akumulasi</h6>
+                  <p class="text-sm mb-0">24 Hari Kerja</p>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card bg-gradient-kpu shadow-primary h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-white opacity-8 mb-0">Total Pegawai</h6>
+                    <h2 class="text-white font-weight-bolder mb-0"><?php echo count($data_sisa_cuti); ?></h2>
+                    <p class="text-white text-xs mt-2"><i class="fa fa-calendar me-1"></i> Periode Tahun <?php echo $CURRENT_YEAR; ?></p>
+                </div>
+            </div>
         </div>
       </div>
 
@@ -199,49 +206,55 @@ if (!$db_error) {
             <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
               <div class="bg-gradient-kpu shadow-primary border-radius-lg pt-3 pb-2 d-flex justify-content-between align-items-center px-4">
                 <h6 class="text-white text-capitalize ps-2 mb-0">Data Sisa Cuti Tahun <?php echo $CURRENT_YEAR; ?></h6>
-                <div class="bg-white border-radius-lg d-flex align-items-center px-2 py-1" style="width: 250px;">
+                <div class="bg-white border-radius-lg d-flex align-items-center px-2 py-1" style="width: 300px;">
                   <i class="fas fa-search text-dark opacity-5 ms-2"></i>
-                  <input type="text" id="searchInput" class="form-control border-0 text-xs" placeholder="Cari Nama / NIP...">
+                  <input type="text" id="searchInput" class="form-control border-0 text-xs" placeholder="Cari Nama atau NIP...">
                 </div>
               </div>
             </div>
             <div class="card-body px-0 pb-2">
               <div class="table-responsive p-0">
-                <table class="table align-items-center mb-0" id="tableCuti">
+                <table class="table align-items-center mb-0 table-hover" id="tableCuti">
                   <thead>
                     <tr>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-4">Pegawai</th>
-                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Carry T-2</th>
-                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Carry T-1</th>
-                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Total Hak</th>
+                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Sisa <?php echo $TAHUN_T2; ?></th>
+                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Sisa <?php echo $TAHUN_T1; ?></th>
+                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Hak <?php echo $CURRENT_YEAR; ?></th>
+                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Terpakai</th>
                       <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Sisa Final</th>
                       <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Aksi</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <?php foreach ($data_sisa_cuti as $data): ?>
-                    <tr>
-                      <td class="ps-4">
-                        <div class="d-flex flex-column">
-                          <h6 class="mb-0 text-sm"><?php echo htmlspecialchars($data['nama']); ?></h6>
-                          <p class="text-xs text-secondary mb-0"><?php echo htmlspecialchars($data['nip']); ?></p>
-                        </div>
-                      </td>
-                      <td class="text-center text-xs font-weight-bold text-info"><?php echo $data['carry_t2']; ?></td>
-                      <td class="text-center text-xs font-weight-bold text-info"><?php echo $data['carry_t1']; ?></td>
-                      <td class="text-center text-sm font-weight-bold"><?php echo $data['hak_t_total']; ?></td>
-                      <td class="text-center">
-                        <span class="badge badge-sm bg-gradient-<?php echo ($data['sisa_final'] > 5) ? 'success' : 'danger'; ?>">
-                          <?php echo $data['sisa_final']; ?> Hari
-                        </span>
-                      </td>
-                      <td class="text-center">
-                        <a href="riwayat-cuti.php?nip=<?php echo $data['nip']; ?>" class="btn btn-link text-secondary mb-0">
-                          <i class="fa fa-eye text-xs"></i> Riwayat
-                        </a>
-                      </td>
-                    </tr>
-                    <?php endforeach; ?>
+                    <?php if(!empty($data_sisa_cuti)): ?>
+                        <?php foreach ($data_sisa_cuti as $data): ?>
+                        <tr>
+                          <td class="ps-4">
+                            <div class="d-flex flex-column">
+                              <h6 class="mb-0 text-sm"><?php echo htmlspecialchars($data['nama']); ?></h6>
+                              <p class="text-xs text-secondary mb-0"><?php echo htmlspecialchars($data['nip']); ?></p>
+                            </div>
+                          </td>
+                          <td class="text-center text-xs font-weight-bold text-info"><?php echo $data['carry_t2']; ?></td>
+                          <td class="text-center text-xs font-weight-bold text-info"><?php echo $data['carry_t1']; ?></td>
+                          <td class="text-center text-xs font-weight-bold text-dark"><?php echo $KUOTA_TAHUNAN; ?></td>
+                          <td class="text-center text-xs font-weight-bold text-danger"><?php echo $data['cuti_terpakai_t']; ?></td>
+                          <td class="text-center">
+                            <span class="badge badge-sm bg-gradient-<?php echo ($data['sisa_final'] > 3) ? 'success' : 'warning'; ?>">
+                              <?php echo $data['sisa_final']; ?> Hari
+                            </span>
+                          </td>
+                          <td class="text-center">
+                            <a href="riwayat-cuti.php?nama=<?php echo urlencode($data['nip']); ?>" class="btn btn-link text-secondary mb-0 p-0">
+                              <span class="material-symbols-rounded text-sm">history</span> Riwayat
+                            </a>
+                          </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr><td colspan="7" class="text-center p-4 text-xs">Data tidak ditemukan atau koneksi bermasalah.</td></tr>
+                    <?php endif; ?>
                   </tbody>
                 </table>
               </div>
@@ -252,18 +265,19 @@ if (!$db_error) {
     </div>
   </main>
 
+  
+
   <script>
-    // Script Fitur Pencarian (Search Cuti)
+    // Fitur Pencarian Real-time
     document.getElementById('searchInput').addEventListener('keyup', function() {
-      let filter = this.value.toUpperCase();
-      let rows = document.querySelector("#tableCuti tbody").rows;
+      const filter = this.value.toUpperCase();
+      const rows = document.querySelector("#tableCuti tbody").rows;
       for (let i = 0; i < rows.length; i++) {
-        let nameCol = rows[i].cells[0].textContent.toUpperCase();
-        rows[i].style.display = (nameCol.indexOf(filter) > -1) ? "" : "none";
+        const text = rows[i].textContent.toUpperCase();
+        rows[i].style.display = text.includes(filter) ? "" : "none";
       }
     });
   </script>
-  <script src="../assets/js/core/popper.min.js"></script>
   <script src="../assets/js/core/bootstrap.min.js"></script>
   <script src="../assets/js/material-dashboard.min.js?v=3.2.0"></script>
 </body>

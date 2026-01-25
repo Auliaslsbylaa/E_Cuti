@@ -151,6 +151,7 @@ function time_elapsed_string($datetime, $full = false) {
     return $string ? implode(', ', $string) . ' yang lalu' : 'baru saja';
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -168,6 +169,146 @@ function time_elapsed_string($datetime, $full = false) {
   <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
   <link id="pagestyle" href="../assets/css/material-dashboard.css?v=3.2.0" rel="stylesheet" />
+<style>
+        /* KPU Customizations for Material Dashboard */
+        :root{
+            --kpu-red:#C70000;
+            /* Tambahkan definisi warna untuk loader/accent */
+            --kpu-dark-red: #A00000;
+            --kpu-light-red: #fde8e8;
+        }
+        .text-kpu { color: var(--kpu-dark-red) !important; }
+        
+        /* DEFINISI WARNA MERAH KPU */
+        .bg-gradient-kpu {
+            background-color: var(--kpu-red) !important;
+            background-image: linear-gradient(195deg, var(--kpu-red) 0%, #a80000 100%) !important;
+        }
+        
+        /* SIDEBAR TEXT ACTIVE COLOR */
+        .sidenav .nav-link.active.bg-gradient-kpu .nav-link-text {
+            color: #fff;
+        }
+        
+        /* Custom button actions for table (START NEW CSS) */
+        .btn-action {
+            padding: 0.3rem 0.6rem !important; /* Smaller size */
+            font-size: 0.75rem !important; /* Smaller text */
+            font-weight: 500 !important;
+            margin-right: 0.5rem !important; /* Spacing */
+            border-radius: 0.5rem !important;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            line-height: 1.5; /* Ensure icon alignment */
+            display: inline-flex;
+            align-items: center;
+            text-align: center;
+            white-space: nowrap; /* Prevent breaking action button text */
+        }
+        .btn-action i {
+            font-size: 0.8rem; /* Smaller icon */
+            margin-right: 0.25rem;
+        }
+        .btn-action:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        /* Style variants based on action */
+        /* DETAIL (Info color) */
+        .btn-action.detail {
+            background-color: #e9f5ff; /* Light blue/info background */
+            color: #17a2b8; 
+            border-color: #c9e7f4;
+        }
+        /* DOWNLOAD (Primary color) */
+        .btn-action.download {
+            background-color: #e0f0ff; 
+            color: #007bff; 
+            border-color: #c6e0ff;
+        }
+        /* EDIT (Warning color) */
+        .btn-action.edit {
+            background-color: #fffbe6; 
+            color: #ffc107; 
+            border-color: #ffefb8;
+        }
+        /* PROSES (Success color) */
+        .btn-action.process {
+            background-color: #d4edda;
+            color: #28a745; 
+            border-color: #c3e6cb;
+        }
+        /* HAPUS (Danger color) */
+        .btn-action.delete {
+            background-color: #f8d7da;
+            color: #dc3545; 
+            border-color: #f5c6cb;
+        }
+        .align-middle.d-flex {
+            flex-wrap: wrap; /* Allow buttons to wrap if space is small */
+            align-items: center;
+        }
+        .align-middle.d-flex > * {
+            margin-bottom: 4px; /* Slight bottom margin for wrapping */
+        }
+        /* Custom button actions for table (END NEW CSS) */
+        
+        /* Autocomplete styles for visibility on top of MD elements */
+        .suggestions { position:relative; }
+        .suggestions-list { 
+            position:absolute; 
+            z-index:100;
+            background:#fff; 
+            width:100%; 
+            border:1px solid #ddd; 
+            border-radius:.375rem; 
+            margin-top:2px; 
+            max-height:220px; 
+            overflow:auto; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .suggestions-list > div {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        .suggestions-list > div:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Table styling for compact data display */
+        .table > :not(caption) > * > * {
+            padding: 0.75rem 1rem;
+        }
+        .table tbody td {
+            font-size: 0.875rem;
+        }
+        .table thead th {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #6c757d;
+        }
+        .navbar-vertical .navbar-brand-img {
+          max-height: 2.2rem;
+        }
+
+        /* Modal Styling */
+        .modal-content {
+            border-radius: .75rem;
+        }
+        /* Pastikan header modal memiliki background gradient-kpu untuk kontras */
+        .modal-header {
+            background-image: linear-gradient(195deg, var(--kpu-dark-red) 0%, var(--kpu-red) 100%) !important;
+            border-bottom: none;
+            padding: 1.5rem 2rem;
+        }
+        /* Close button in the custom header */
+        .modal .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%); /* Membuat ikon putih */
+        }
+    </style>
 </head>
 
 <body class="g-sidenav-show  bg-gray-100">
@@ -183,7 +324,7 @@ function time_elapsed_string($datetime, $full = false) {
     <div class="collapse navbar-collapse  w-auto " id="sidenav-collapse-main">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link active bg-gradient-kpu text-white" href="../pages/dashboard.php">
+          <a class="nav-link active bg-gradient-kpu text-dark" href="../pages/dashboard.php">
             <i class="material-symbols-rounded opacity-5">dashboard</i>
             <span class="nav-link-text ms-1">Dashboard</span>
           </a>
@@ -198,6 +339,12 @@ function time_elapsed_string($datetime, $full = false) {
           <a class="nav-link text-dark" href="../pages/riwayat-cuti.php">
             <i class="material-symbols-rounded opacity-5">list_alt</i>
             <span class="nav-link-text ms-1">Riwayat Cuti</span>
+          </a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/arsip-cuti.php">
+            <i class="material-symbols-rounded opacity-5">folder_open</i>
+            <span class="nav-link-text ms-1">Arsip Cuti</span>
           </a>
         </li>
         <li class="nav-item">

@@ -1,97 +1,61 @@
 <?php
-// proses-cuti-ajax.php (PERBAIKAN KRITIS)
-
-// Set header Content-Type agar browser tahu ini JSON (Harus di awal)
+// proses-cuti-ajax.php
 header('Content-Type: application/json');
 
-// Cek metode POST
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    // Jika diakses langsung via GET
-    echo json_encode(['success' => false, 'message' => 'Metode permintaan tidak diizinkan.']);
-    exit;
-}
-
-// ================== KONFIGURASI DATABASE ==================
 $servername = "localhost";
 $username = "root";
 $password = "";
 $dbname = "db_cutikpu";
-$conn = @new mysqli($servername, $username, $password, $dbname);
+
+$conn = new mysqli($servername, $username, $password, $dbname);
 
 if ($conn->connect_error) {
-    echo json_encode(['success' => false, 'message' => 'Koneksi Database Gagal: ' . $conn->connect_error]);
+    echo json_encode(['success' => false, 'message' => 'Koneksi database gagal']);
     exit;
 }
 
-// ================== LOGIKA PROSES ==================
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id_cuti = $_POST['id_cuti'];
+    $status_baru = $_POST['status'];
+    $catatan = $_POST['catatan'] ?? '';
 
-// 1. Ambil dan Sanitasi Data
-// Catatan: Pastikan nama field POST yang dikirim oleh form AJAX adalah 'catatan_pejabat'
-$id_cuti = isset($_POST['id_cuti']) ? intval($_POST['id_cuti']) : 0;
-$status_keputusan = $conn->real_escape_string($_POST['status_keputusan'] ?? '');
-// Pastikan nama variabel POST yang diambil dari form
-$catatan_pejabat = $conn->real_escape_string($_POST['catatan_pejabat'] ?? ''); 
+    // 1. Ambil data pengajuan sebelum update
+    $sql_get = "SELECT nip, jenis_cuti, lama_cuti_hari, status FROM pengajuan_cuti WHERE id_cuti = ?";
+    $stmt_get = $conn->prepare($sql_get);
+    $stmt_get->bind_param("i", $id_cuti);
+    $stmt_get->execute();
+    $data_cuti = $stmt_get->get_result()->fetch_assoc();
 
-// 2. Validasi Minimal Sisi Server
-if ($id_cuti <= 0 || empty($status_keputusan)) {
-    echo json_encode(['success' => false, 'message' => 'ID Cuti atau Status Keputusan tidak boleh kosong.']);
-    $conn->close();
-    exit;
-}
-
-$allowed_statuses = ['Disetujui', 'Ditolak', 'Ditangguhkan'];
-if (!in_array($status_keputusan, $allowed_statuses)) {
-    echo json_encode(['success' => false, 'message' => 'Status keputusan tidak valid.']);
-    $conn->close();
-    exit;
-}
-
-// Logika validasi catatan: Wajib jika Ditolak/Ditangguhkan
-if (($status_keputusan == 'Ditolak' || $status_keputusan == 'Ditangguhkan') && empty($catatan_pejabat)) {
-    echo json_encode(['success' => false, 'message' => 'Catatan wajib diisi jika keputusan Ditolak atau Ditangguhkan.']);
-    $conn->close();
-    exit;
-}
-
-// 3. Query Update (Hanya jika status 'Menunggu')
-// Catatan: Menggunakan 'catatan_pejabat' sebagai kolom database (sesuai kode Anda)
-$sql = "UPDATE pengajuan_cuti SET status = ?, catatan_pejabat = ?, tanggal_persetujuan = NOW() WHERE id_cuti = ? AND status = 'Menunggu'";
-
-if ($stmt = $conn->prepare($sql)) {
-    $stmt->bind_param('ssi', $status_keputusan, $catatan_pejabat, $id_cuti);
-    
-    if ($stmt->execute()) {
-        if ($stmt->affected_rows > 0) {
-            // Success
-            echo json_encode(['success' => true, 'message' => 'Keputusan cuti ID #' . $id_cuti . ' berhasil disimpan. Status: ' . $status_keputusan]);
-        } else {
-            // Not found, or status already processed (status != 'Menunggu')
-            echo json_encode(['success' => false, 'message' => 'Pengajuan cuti tidak ditemukan, atau statusnya sudah diproses sebelumnya. (ID: ' . $id_cuti . ')']);
-        }
-    } else {
-        // Execution error
-        echo json_encode(['success' => false, 'message' => 'Gagal eksekusi update: ' . $stmt->error]);
+    if (!$data_cuti) {
+        echo json_encode(['success' => false, 'message' => 'Data tidak ditemukan']);
+        exit;
     }
-    $stmt->close();
-} else {
-    // Prepare error
-    echo json_encode(['success' => false, 'message' => 'Gagal mempersiapkan statement: ' . $conn->error]);
+
+    $conn->begin_transaction();
+
+    try {
+        // 2. Update status pengajuan
+        $sql_update = "UPDATE pengajuan_cuti SET status = ?, keterangan = ? WHERE id_cuti = ?";
+        $stmt_update = $conn->prepare($sql_update);
+        $stmt_update->bind_param("ssi", $status_baru, $catatan, $id_cuti);
+        $stmt_update->execute();
+
+        // 3. Potong Saldo jika status berubah jadi 'Disetujui'
+        if ($status_baru === 'Disetujui' && $data_cuti['status'] !== 'Disetujui') {
+            if ($data_cuti['jenis_cuti'] === 'Cuti Tahunan') {
+                // Asumsi kolom sisa_2026 di tabel sisa_cuti sesuai tahun berjalan
+                $sql_potong = "UPDATE sisa_cuti SET sisa_2026 = sisa_2026 - ? WHERE nip = ?";
+                $stmt_potong = $conn->prepare($sql_potong);
+                $stmt_potong->bind_param("is", $data_cuti['lama_cuti_hari'], $data_cuti['nip']);
+                $stmt_potong->execute();
+            }
+        }
+
+        $conn->commit();
+        echo json_encode(['success' => true, 'message' => 'Status diperbarui dan saldo telah dipotong.']);
+    } catch (Exception $e) {
+        $conn->rollback();
+        echo json_encode(['success' => false, 'message' => 'Gagal: ' . $e->getMessage()]);
+    }
 }
-
-$conn->close();
-exit;
-
-/*
-    HAPUS BLOK KODE REDUNDAN DI BAWAH INI KARENA MENYEBABKAN ERROR
-    ------------------------------------------------------------------
-    
-    header('Content-Type: application/json'); // TIDAK DIPERLUKAN LAGI
-    
-    $response = [
-        'success' => true, 
-        'message' => "Keputusan cuti ID #12 berhasil disimpan."
-    ];
-    echo json_encode($response);
-    exit;
-*/
 ?>
