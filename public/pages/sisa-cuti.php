@@ -127,6 +127,12 @@ if (!$db_error) {
             <span class="nav-link-text ms-1">Riwayat Cuti</span>
           </a>
         </li>
+          <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/arsip-cuti.php">
+            <i class="material-symbols-rounded opacity-5">folder_open</i>
+            <span class="nav-link-text ms-1">Arsip Cuti</span>
+          </a>
+        </li>
         <li class="nav-item">
           <a class="nav-link active text-white bg-gradient-kpu" href="sisa-cuti.php">
             <i class="material-symbols-rounded opacity-5">pending_actions</i>

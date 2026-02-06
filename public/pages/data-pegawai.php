@@ -288,12 +288,26 @@ if ($result) {
             <i class="material-symbols-rounded opacity-5">groups</i>
             <span class="nav-link-text ms-1">Data Pegawai</span>
           </a>
+        <li class="nav-item mt-3">
+          <h6 class="ps-4 ms-2 text-uppercase text-xs text-dark font-weight-bolder opacity-5">Akun</h6>
         </li>
-      </ul>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/profile.php">
+            <i class="material-symbols-rounded opacity-5">person</i>
+            <span class="nav-link-text ms-1">Profil</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="../pages/sign-in.php">
+            <i class="material-symbols-rounded opacity-5">login</i>
+            <span class="nav-link-text ms-1">Keluar</span>
+          </a>
+        </li>
+        </ul>
     </div>
     <div class="sidenav-footer position-absolute w-100 bottom-0 ">
       <div class="mx-3">
-        <a class="btn bg-gradient-kpu w-100" href="javascript:void(0);" type="button">Bantuan</a>
+        <a class="btn bg-gradient-kpu w-100 kpu text-white" href="javascript:void(0);" type="button">Bantuan</a>
       </div>
     </div>
   </aside>
@@ -307,7 +321,7 @@ if ($result) {
             <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Data Pegawai</li>
           </ol>
           <h6 class="font-weight-bolder mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">Manajemen Data Pegawai</h6>
-          <p>Lihat, cari, dan kelola data seluruh pegawai</p>
+          <!-- <p>Lihat, cari, dan kelola data seluruh pegawai</p> -->
         </nav>
       </div>
     </nav>

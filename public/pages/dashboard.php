@@ -378,7 +378,7 @@ function time_elapsed_string($datetime, $full = false) {
     </div>
     <div class="sidenav-footer position-absolute w-100 bottom-0 ">
       <div class="mx-3">
-        <a class="btn bg-gradient-kpu w-100" href="javascript:void(0);" type="button">Bantuan</a>
+        <a class="btn bg-gradient-kpu w-100 kpu text-white" href="javascript:void(0);" type="button">Bantuan</a>
       </div>
     </div>
   </aside>
